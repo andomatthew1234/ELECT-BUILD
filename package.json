@@ -1,0 +1,39 @@
+{
+  "name": "elect-build",
+  "version": "1.0.0",
+  "description": "The easiest way to turn any website into a desktop Electron application.",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "build-app": "electron-builder --win"
+  },
+  "keywords": [
+    "electron",
+    "wrapper",
+    "generator"
+  ],
+  "author": "Matthew",
+  "license": "ISC",
+  "devDependencies": {
+    "electron": "^31.0.0"
+  },
+  "build": {
+    "appId": "com.electbuild.master",
+    "productName": "ELECT-BUILD",
+    "directories": {
+      "output": "ELECT-BUILD-INSTALLER"
+    },
+    "win": {
+      "target": "nsis"
+    },
+    "asar": true,
+    "asarUnpack": [
+      "offline.html"
+    ],
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true
+    }
+  }
+}
